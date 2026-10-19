@@ -132,7 +132,7 @@ Pour vérifier que le code compile comme en production : `npm run build`.
 
 | Symptôme | Solution |
 |---|---|
-| `Cannot connect to the Docker daemon` | lancer Docker Desktop et attendre qu'il soit démarré |
+| `Cannot connect to the Docker daemon` ou `failed to connect to the docker API … docker.sock` | Docker Desktop n'est pas démarré : le lancer (sur macOS : `open -a Docker`), attendre que l'icône de la baleine cesse de s'animer, vérifier avec `docker info`, puis relancer la commande |
 | `Port 3000 is already in use` (méthode B) | `npm run dev -- -p 3001`, puis http://localhost:3001 |
 | `npm install` échoue sur `better-sqlite3` | utiliser une version LTS de Node.js (22 ou 24) ; sinon installer les outils de compilation : `xcode-select --install` (macOS) ou `sudo apt install build-essential python3` (Debian, Ubuntu) |
 | Page « introuvable » sur `/admin` (méthode B) | vérifier `ADMIN_IPS=127.0.0.1` dans `.env`, puis relancer `npm run dev` |
