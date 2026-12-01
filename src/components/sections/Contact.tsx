@@ -1,19 +1,15 @@
 'use client'
 
 import { useState, type FormEvent } from 'react'
-import { Send, Mail, Linkedin, Github, Instagram, CheckCircle, AlertCircle, Info } from 'lucide-react'
+import { Send, CheckCircle, AlertCircle, Info, Globe } from 'lucide-react'
+import { ICONS } from '@/lib/icons'
+import type { ContactContent } from '@/data/types'
 import FadeInWhenVisible from '@/components/ui/FadeInWhenVisible'
 
 type Status = 'idle' | 'loading' | 'success' | 'error' | 'unavailable'
 
-const socials = [
-  { icon: Mail, label: 'theo@marescal.fr', href: 'mailto:theo@marescal.fr' },
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/theo-marescal/' },
-  { icon: Github, label: 'GitHub', href: 'https://github.com/TheoCybersecurity' },
-  { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/theo_cybersecurity' },
-]
-
-export default function Contact() {
+export default function Contact({ content }: { content: ContactContent }) {
+  const mailHref = content.socials.find((s) => s.href.startsWith('mailto:'))?.href ?? 'mailto:theo@marescal.fr'
   const [status, setStatus] = useState<Status>('idle')
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -51,12 +47,12 @@ export default function Contact() {
           <div className="flex items-center gap-3 mb-4">
             <span className="font-mono text-accent text-sm">07.</span>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-text-primary">
-              Contact
+              {content.title}
             </h2>
             <div className="flex-1 h-px bg-border ml-4 hidden md:block" />
           </div>
           <p className="text-text-muted font-body mb-12 max-w-xl">
-            Recruteur, projet, stage ou simple échange — je réponds à tous les messages.
+            {content.intro}
           </p>
         </FadeInWhenVisible>
 
@@ -129,7 +125,7 @@ export default function Contact() {
                   <Info size={16} className="flex-shrink-0 mt-0.5" />
                   <span>
                     Formulaire temporairement indisponible.{' '}
-                    <a href="mailto:theo@marescal.fr" className="underline hover:text-amber-300">
+                    <a href={mailHref} className="underline hover:text-amber-300">
                       Contactez-moi directement par email.
                     </a>
                   </span>
@@ -148,11 +144,12 @@ export default function Contact() {
             <div className="space-y-6">
               <div>
                 <p className="text-text-muted font-body leading-relaxed mb-6">
-                  Vous pouvez aussi me contacter directement sur ces plateformes :
+                  {content.text}
                 </p>
                 <div className="space-y-3">
-                  {socials.map(({ icon: Icon, label, href }) => (
-                    <a
+                  {content.socials.map(({ icon, label, href }) => {
+                    const Icon = ICONS[icon] ?? Globe
+                    return <a
                       key={label}
                       href={href}
                       target={href.startsWith('mailto') ? undefined : '_blank'}
@@ -166,7 +163,7 @@ export default function Contact() {
                         {label}
                       </span>
                     </a>
-                  ))}
+                  })}
                 </div>
               </div>
             </div>

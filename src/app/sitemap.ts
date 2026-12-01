@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
-import { projects } from '@/data/projects'
+import { getContent } from '@/lib/content/store'
 import { SITE_URL } from '@/lib/site'
+
+export const dynamic = 'force-dynamic'
 
 /**
  * Sitemap généré automatiquement : la page d'accueil + une entrée par projet.
@@ -16,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
-    ...projects.map((project) => ({
+    ...getContent().projects.items.map((project) => ({
       url: `${SITE_URL}/projets/${project.slug}`,
       lastModified,
       changeFrequency: 'monthly' as const,

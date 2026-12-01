@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Gendarmerie' | 'Personnel' | 'Scolaire'
+export type ProjectCategory = 'Gendarmerie' | 'Entreprise' | 'Personnel' | 'Scolaire'
 
 export interface Project {
   slug: string
@@ -28,6 +28,12 @@ export interface Project {
   features: string[]
 }
 
+/** Champs d'un projet nécessaires à sa carte. */
+export type ProjectCardData = Pick<
+  Project,
+  'slug' | 'title' | 'shortDescription' | 'category' | 'year' | 'stack' | 'screenshotPath' | 'cardImagePath' | 'cardImageFit' | 'cardImagePosition'
+>
+
 export interface Skill {
   name: string
   slug?: string       // identifiant simple-icons (28 logos disponibles)
@@ -51,7 +57,7 @@ export interface Experience {
   endDate: string | null
   descriptions: string[]
   tags: string[]
-  type: 'alternance' | 'reserve' | 'etudes'
+  type: 'alternance' | 'reserve' | 'etudes' | 'stage' | 'emploi'
 }
 
 export interface CertObtention {
@@ -67,10 +73,11 @@ export interface Certification {
   date: string           // date de dernière obtention (affichage)
   startDate?: string     // date de première obtention (si certification renouvelée)
   status: 'obtained' | 'in_progress'
-  logoSlug?: string
+  logoSlug?: string      // logo simple-icons de l'organisme
+  logoPath?: string      // logo image de l'organisme (prioritaire)
   attestationPath?: string
   credentialUrl?: string
-  category: 'cloud' | 'cybersecurite' | 'premiers_secours' | 'concours' | 'conformite'
+  category: 'cloud' | 'cybersecurite' | 'ia' | 'premiers_secours' | 'concours' | 'conformite'
   obtentions?: CertObtention[]  // toutes les obtentions si plusieurs, plus récente en premier
 }
 
@@ -88,3 +95,57 @@ export interface Report {
   filePath: string   // chemin vers le PDF dans public/reports/
   unavailableReason?: string   // si défini, le rapport est temporairement indisponible (raison affichée au clic)
 }
+
+export interface HeroBadge {
+  label: string
+  color: 'emerald' | 'accent' | 'neutral' | 'amber'
+  icon?: string   // clé de BADGE_ICONS (lib/icons.ts), « Pulse » pour un point clignotant
+}
+
+export interface HeroContent {
+  name: string
+  role: string
+  intro: string
+  highlight?: string        // phrase mise en avant (masquée si vide)
+  highlightButton?: string  // libellé du bouton vers la section Contact (masqué si vide)
+  ctaLabel: string
+  cvLabel: string
+  cvPath: string
+  badges: HeroBadge[]
+}
+
+export interface AboutContent {
+  title: string
+  photoPath: string
+  highlightTitle: string
+  highlightSubtitle: string
+  chips: string[]   // « {age} » est remplacé par l'âge actuel
+  bio: string[]
+  stats: StatItem[] // « {certifications} » et « {projets} » sont remplacés par leur nombre
+}
+
+export interface SocialLink {
+  icon: string
+  label: string
+  href: string
+}
+
+export interface ContactContent {
+  title: string
+  intro: string
+  text: string
+  socials: SocialLink[]
+}
+
+export interface SiteContent {
+  hero: HeroContent
+  about: AboutContent
+  skills: { title: string; items: SkillCategory[] }
+  projects: { title: string; intro: string; items: Project[] }
+  experience: { title: string; items: Experience[] }
+  certifications: { title: string; items: Certification[] }
+  reports: { title: string; items: Report[] }
+  contact: ContactContent
+}
+
+export type SectionKey = keyof SiteContent

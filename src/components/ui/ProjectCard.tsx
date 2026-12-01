@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import Badge from './Badge'
 import SkillTag from './SkillTag'
-import type { Project } from '@/data/types'
+import type { ProjectCardData } from '@/data/types'
 
 interface ProjectCardProps {
-  project: Project
+  project: ProjectCardData
 }
 
 export default function ProjectCard({ project }: ProjectCardProps) {

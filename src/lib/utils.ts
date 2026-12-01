@@ -16,6 +16,11 @@ export function getCategoryStyle(category: ProjectCategory): {
         label: 'Gendarmerie Nationale',
         className: 'bg-blue-500/10 border-blue-500/30 text-blue-400',
       }
+    case 'Entreprise':
+      return {
+        label: 'Entreprise',
+        className: 'bg-amber-500/10 border-amber-500/30 text-amber-400',
+      }
     case 'Personnel':
       return {
         label: 'Projet Personnel',

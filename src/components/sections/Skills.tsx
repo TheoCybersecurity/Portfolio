@@ -1,20 +1,10 @@
 'use client'
 
-import type { ElementType } from 'react'
 import { motion } from 'framer-motion'
-import {
-  Shield, ClipboardList, Server, Cloud, Network,
-  Database, Code2, Globe, Cpu, Headphones, Lock,
-} from 'lucide-react'
 import FadeInWhenVisible, { staggerContainer, staggerItem } from '@/components/ui/FadeInWhenVisible'
 import TechLogo, { hasTechLogo } from '@/components/ui/TechLogo'
-import { skillCategories } from '@/data/skills'
-import type { Skill } from '@/data/types'
-
-const iconMap: Record<string, ElementType> = {
-  Shield, ClipboardList, Server, Cloud, Network,
-  Database, Code2, Globe, Cpu, Headphones, Lock,
-}
+import { ICONS } from '@/lib/icons'
+import type { Skill, SkillCategory } from '@/data/types'
 
 function isTool(skill: Skill): boolean {
   return !!skill.imagePath || (!!skill.slug && hasTechLogo(skill.slug))
@@ -49,7 +39,7 @@ function ConceptTag({ skill }: { skill: Skill }) {
   )
 }
 
-export default function Skills() {
+export default function Skills({ title, items }: { title: string; items: SkillCategory[] }) {
   return (
     <section id="competences" className="py-24 bg-background">
       <div className="max-w-6xl mx-auto px-6">
@@ -57,7 +47,7 @@ export default function Skills() {
           <div className="flex items-center gap-3 mb-12">
             <span className="font-mono text-accent text-sm">02.</span>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-text-primary">
-              Compétences
+              {title}
             </h2>
             <div className="flex-1 h-px bg-border ml-4 hidden md:block" />
           </div>
@@ -70,8 +60,8 @@ export default function Skills() {
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
         >
-          {skillCategories.map((category) => {
-            const Icon = iconMap[category.icon]
+          {items.map((category) => {
+            const Icon = ICONS[category.icon]
             const tools = category.skills.filter(isTool)
             const concepts = category.skills.filter((s) => !isTool(s))
 

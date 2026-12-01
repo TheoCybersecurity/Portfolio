@@ -1,5 +1,7 @@
 import Link from 'next/link'
-import { Github, Linkedin, Mail, Terminal } from 'lucide-react'
+import { Github, Globe, Terminal } from 'lucide-react'
+import { getContent } from '@/lib/content/store'
+import { ICONS } from '@/lib/icons'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -21,31 +23,22 @@ export default function Footer() {
         </div>
 
         <div className="flex items-center gap-4">
-          <a
-            href="mailto:theo@marescal.fr"
-            className="text-text-muted hover:text-accent transition-colors"
-            aria-label="Email"
-          >
-            <Mail size={18} />
-          </a>
-          <a
-            href="https://www.linkedin.com/in/theo-marescal/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-muted hover:text-accent transition-colors"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={18} />
-          </a>
-          <a
-            href="https://github.com/TheoCybersecurity"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-text-muted hover:text-accent transition-colors"
-            aria-label="GitHub"
-          >
-            <Github size={18} />
-          </a>
+          {getContent().contact.socials.map(({ icon, label, href }) => {
+            const Icon = ICONS[icon] ?? Globe
+            const external = /^https?:/.test(href)
+            return (
+              <a
+                key={href}
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                className="text-text-muted hover:text-accent transition-colors"
+                aria-label={label}
+              >
+                <Icon size={18} />
+              </a>
+            )
+          })}
         </div>
 
         <div className="flex flex-col items-center gap-1 md:items-end">

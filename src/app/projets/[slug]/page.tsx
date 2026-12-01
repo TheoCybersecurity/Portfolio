@@ -1,19 +1,22 @@
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { projects } from '@/data/projects'
+import { headers } from 'next/headers'
+import { getClientIp, isAdminIp } from '@/lib/admin'
+import { getContent } from '@/lib/content/store'
+import EditorLoader from '@/components/editor/EditorLoader'
 import ProjectPageContent from '@/components/sections/ProjectPageContent'
 
 interface Props {
   params: Promise<{ slug: string }>
 }
 
-export async function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }))
-}
+export const dynamic = 'force-dynamic'
+
+const findProject = (slug: string) => getContent().projects.items.find((p) => p.slug === slug)
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const project = projects.find((p) => p.slug === slug)
+  const project = findProject(slug)
   if (!project) return {}
 
   return {
@@ -38,9 +41,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
-  const project = projects.find((p) => p.slug === slug)
+  const project = findProject(slug)
 
   if (!project) notFound()
 
-  return <ProjectPageContent project={project} />
+  const canEdit = isAdminIp(getClientIp(await headers()))
+  return (
+    <>
+      <ProjectPageContent project={project} />
+      {canEdit && <EditorLoader initialSection="projects" />}
+    </>
+  )
 }

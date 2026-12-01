@@ -2,6 +2,36 @@ import type { Certification } from './types'
 
 export const certifications: Certification[] = [
   {
+    id: 'claude-101',
+    title: 'Claude 101',
+    issuer: 'Claude Academy',
+    date: '26 nov 2026',
+    status: 'obtained',
+    logoSlug: 'claude',
+    credentialUrl: 'https://academy.claude.com/verify/6a9c34dd8393c3014dfedd9b7beb6a14',
+    category: 'ia',
+  },
+  {
+    id: 'claude-code-101',
+    title: 'Claude Code 101',
+    issuer: 'Claude Academy',
+    date: '26 nov 2026',
+    status: 'obtained',
+    logoSlug: 'claude',
+    credentialUrl: 'https://academy.claude.com/verify/e6f0955d12b91964110f9e282828a6cb',
+    category: 'ia',
+  },
+  {
+    id: 'claude-cowork-intro',
+    title: 'Introduction to Claude Cowork',
+    issuer: 'Claude Academy',
+    date: '26 nov 2026',
+    status: 'obtained',
+    logoSlug: 'claude',
+    credentialUrl: 'https://academy.claude.com/verify/0247370f1a82c59e55ef6125db0ef97b',
+    category: 'ia',
+  },
+  {
     id: 'aws-cloud-web-application-builder',
     title: 'AWS Cloud Web Application Builder - Training',
     issuer: 'Amazon Web Services (AWS)',

@@ -7,8 +7,8 @@ export const experiences: Experience[] = [
     roleUrl: 'https://aicis.lyceejulesfil.fr/',
     organization: 'Lycée Jules Fil',
     location: 'Carcassonne (11)',
-    startDate: '2026-11-01',
-    endDate: '2027-09-01',
+    startDate: '2027-01-01',
+    endDate: '2027-11-01',
     descriptions: [
       "Mastère Architecte Infrastructures Cloud & Industries Sécurisées (AICIS), au sein du Lycée Jules Fil de Carcassonne, en formation initiale.",
       "Formation ponctuée de 3 stages en entreprise sur l'année, dont le contenu sera précisé et mis à jour au fil des missions réalisées.",

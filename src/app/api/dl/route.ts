@@ -7,23 +7,26 @@ import { getDb } from '@/lib/analytics/db'
 import { resolveGeo } from '@/lib/analytics/geo'
 import { ensureGeoIp } from '@/lib/analytics/geoip'
 import { parseUserAgent } from '@/lib/analytics/ua'
+import { UPLOADS } from '@/lib/content/store'
 import { isOptedOut, isOwnerDevice, OWNER_COOKIE, sessionFor, visitorIdOf } from '@/lib/analytics/visitor'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 /**
- * Les PDF publics (/reports, /certifications, CV) sont réécrits ici par le middleware :
+ * Les PDF publics (/reports, /certifications, /uploads, CV) sont réécrits ici par le middleware :
  * chaque ouverture est journalisée côté serveur, y compris par lien direct ou sans JavaScript.
  */
 const PUBLIC_DIR = path.join(process.cwd(), 'public')
-const ALLOWED = /^(?:(?:reports|certifications)\/[A-Za-z0-9._-]+|cv-theo-marescal)\.pdf$/
+const ALLOWED = /^(?:(?:reports|certifications|uploads)\/[A-Za-z0-9._-]+|cv-theo-marescal)\.pdf$/
 const DEDUPE_MS = 60_000
 
 function resolveFile(rel: string | null): string | null {
   if (!rel || !ALLOWED.test(rel) || rel.includes('..')) return null
-  const full = path.join(PUBLIC_DIR, rel)
-  return full.startsWith(PUBLIC_DIR + path.sep) && fs.existsSync(full) ? full : null
+  // Les PDF envoyés depuis l'éditeur sont dans le volume de données, pas dans l'image.
+  const root = rel.startsWith('uploads/') ? UPLOADS : PUBLIC_DIR
+  const full = path.join(root, rel.startsWith('uploads/') ? rel.slice('uploads/'.length) : rel)
+  return full.startsWith(root + path.sep) && fs.existsSync(full) ? full : null
 }
 
 function record(req: NextRequest, file: string) {

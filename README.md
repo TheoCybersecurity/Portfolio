@@ -14,6 +14,9 @@ Code source de mon portfolio, en ligne sur **[theo.marescal.fr](https://theo.mar
 - Démos statiques jouables sur des données fictives (ex. [Memoria](https://theo.marescal.fr/demos/memoria/index.html)), qui reproduisent fidèlement les applications réelles, dont l'accès est restreint.
 - Référencement : métadonnées Open Graph, données structurées Schema.org, sitemap et robots.txt générés.
 
+**Édition en ligne**
+- Depuis les adresses IP autorisées, toutes les sections se modifient directement sur le site (textes, projets, formations, certifications, compétences, images et PDF), avec validation, historique et restauration.
+
 **Mesure d'audience maison, respectueuse de la vie privée**
 - Aucun cookie déposé chez les visiteurs, aucun service tiers d'analyse : tout est collecté et stocké sur le serveur du site (SQLite).
 - Visites, pages lues, temps passé, défilement, provenance, appareils, ouvertures des documents PDF (y compris par lien direct).

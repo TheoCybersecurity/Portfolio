@@ -5,6 +5,9 @@ import { ArrowLeft } from 'lucide-react'
 import Footer from '@/components/layout/Footer'
 import StatsChoiceControl from '@/components/analytics/StatsChoiceControl'
 
+// Le pied de page affiche des liens modifiables depuis l'éditeur.
+export const dynamic = 'force-dynamic'
+
 export const metadata: Metadata = {
   title: 'Confidentialité',
   description:

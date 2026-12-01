@@ -3,9 +3,9 @@
 import FadeInWhenVisible, { staggerContainer, staggerItem } from '@/components/ui/FadeInWhenVisible'
 import { motion } from 'framer-motion'
 import ReportCard from '@/components/ui/ReportCard'
-import { reports } from '@/data/reports'
+import type { Report } from '@/data/types'
 
-export default function Reports() {
+export default function Reports({ title, items }: { title: string; items: Report[] }) {
   return (
     <section id="rapports" className="py-24 bg-background">
       <div className="max-w-6xl mx-auto px-6">
@@ -13,7 +13,7 @@ export default function Reports() {
           <div className="flex items-center gap-3 mb-12">
             <span className="font-mono text-accent text-sm">06.</span>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-text-primary">
-              Rapports
+              {title}
             </h2>
             <div className="flex-1 h-px bg-border ml-4 hidden md:block" />
           </div>
@@ -26,7 +26,7 @@ export default function Reports() {
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
         >
-          {reports.map((report) => (
+          {items.map((report) => (
             <motion.div key={report.id} variants={staggerItem} className="h-full">
               <ReportCard report={report} />
             </motion.div>

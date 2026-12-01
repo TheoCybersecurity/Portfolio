@@ -115,6 +115,29 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'menuiserie-gomez',
+    title: 'Site vitrine — Menuiserie Gomez',
+    shortDescription:
+      "Conception du site internet de la Menuiserie Gomez, entreprise familiale de menuiserie bois et PVC à Carcassonne depuis 1981 : savoir-faire, réalisations, présentation de l'entreprise et demande de devis.",
+    fullDescription:
+      "J'ai conçu le site internet de la Menuiserie Gomez, entreprise familiale fondée en 1981 qui fabrique en atelier, à Carcassonne, des menuiseries bois et PVC sur mesure pour les collectivités, les professionnels et les particuliers. Le site présente ses savoir-faire, ses chantiers et son histoire, et permet de la joindre ou de demander un devis en quelques clics.",
+    category: 'Entreprise',
+    year: '2026',
+    stack: ['WordPress', 'PHP', 'HTML', 'CSS', 'JavaScript'],
+    screenshotPath: '/projects/menuiserie-gomez/cover.jpg',
+    screenshotPosition: 'top',
+    cardImagePosition: 'top',
+    liveUrl: 'https://menuiserie-gomez.fr',
+    liveUrlLabel: 'Voir le site',
+    features: [
+      "Page d'accueil présentant l'entreprise, ses savoir-faire, ses qualifications (RGE, Qualibat) et les avis de ses clients",
+      'Galerie de réalisations : chantiers illustrés par plusieurs photos',
+      "Parcours de contact : demande de devis, téléphone, horaires et localisation de l'atelier",
+      "Thème WordPress dédié, aux couleurs de l'entreprise",
+      'Mentions légales et politique de confidentialité',
+    ],
+  },
+  {
     slug: 'station-blanche',
     title: 'Station Blanche',
     shortDescription:

@@ -3,7 +3,7 @@ import {
   siPfsense, siGnubash, siNodered, siKalilinux, siCplusplus,
   siRaspberrypi, siWordpress, siAnsible, siGrafana, siPrometheus,
   siHtml5, siPhp, siQt, siMysql, siUbuntu, siNginx, siApache,
-  siWireshark, siNodedotjs, siGit, siVirtualbox,
+  siWireshark, siNodedotjs, siGit, siVirtualbox, siClaude, siJavascript,
 } from 'simple-icons'
 
 type IconData = { title: string; hex: string; path: string }
@@ -36,6 +36,8 @@ const iconMap: Record<string, IconData> = {
   nodedotjs: siNodedotjs,
   git: siGit,
   virtualbox: siVirtualbox,
+  claude: siClaude,
+  javascript: siJavascript,
 }
 
 function getDisplayColor(hex: string): string {
@@ -51,6 +53,9 @@ interface TechLogoProps {
   size?: number
   className?: string
 }
+
+/** Logos proposés dans l'éditeur du site. */
+export const TECH_LOGO_SLUGS = Object.keys(iconMap).sort()
 
 export function hasTechLogo(slug: string): boolean {
   return slug in iconMap

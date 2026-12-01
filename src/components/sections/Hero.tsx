@@ -3,7 +3,9 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { Briefcase, ChevronDown, Download, Github, Linkedin, Instagram, Mail, MapPin } from 'lucide-react'
+import { ChevronDown, Download, Globe, Mail } from 'lucide-react'
+import { ICONS } from '@/lib/icons'
+import type { HeroBadge, HeroContent, SocialLink } from '@/data/types'
 
 /* =============================================================================
    HERO — « Réseau vivant »
@@ -12,13 +14,17 @@ import { Briefcase, ChevronDown, Download, Github, Linkedin, Instagram, Mail, Ma
    Des paquets circulent en continu le long des liens.
    ========================================================================== */
 
-const NAME = 'Théo Marescal'
+const BADGE_COLORS: Record<HeroBadge['color'], string> = {
+  emerald: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400',
+  accent: 'bg-accent/10 border-accent/30 text-accent',
+  amber: 'bg-amber-500/10 border-amber-500/30 text-amber-400',
+  neutral: 'border-border text-text-muted',
+}
 
-const SOCIALS = [
-  { icon: Linkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/in/theo-marescal/' },
-  { icon: Github, label: 'GitHub', href: 'https://github.com/TheoCybersecurity' },
-  { icon: Instagram, label: 'Instagram', href: 'https://www.instagram.com/theo_cybersecurity' },
-]
+interface HeroProps {
+  content: HeroContent
+  socials: SocialLink[]
+}
 
 interface Node {
   x: number
@@ -36,7 +42,7 @@ interface Packet {
   speed: number
 }
 
-export default function Hero() {
+export default function Hero({ content, socials }: HeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -255,21 +261,19 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Mastère AICIS
-          </span>
-          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/30 text-accent text-xs font-mono">
-            Réserviste Gendarmerie Nationale
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border text-text-muted text-xs font-mono">
-            <MapPin size={12} />
-            Carcassonne (11)
-          </span>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono">
-            <Briefcase size={12} />
-            Recherche de stage
-          </span>
+          {content.badges.map((b, i) => {
+            const Icon = b.icon ? ICONS[b.icon] : undefined
+            return (
+              <span
+                key={i}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-mono ${BADGE_COLORS[b.color]}`}
+              >
+                {b.icon === 'Pulse' && <span className="w-1.5 h-1.5 mr-0.5 rounded-full bg-current animate-pulse" />}
+                {Icon && <Icon size={12} />}
+                {b.label}
+              </span>
+            )
+          })}
         </motion.div>
 
         {/* Nom, lettre par lettre */}
@@ -277,7 +281,7 @@ export default function Hero() {
           className="font-display font-bold text-text-primary leading-[0.95] mb-6"
           style={{ fontSize: 'clamp(2.8rem, 10vw, 7.5rem)', letterSpacing: '-0.03em' }}
         >
-          {NAME.split(' ').map((word, wi) => (
+          {content.name.split(' ').map((word, wi) => (
             <span key={wi} className="inline-block whitespace-nowrap">
               {word.split('').map((char, ci) => (
                 <motion.span
@@ -314,7 +318,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.95, duration: 0.6 }}
         >
-          Administrateur d&apos;Infrastructures Sécurisées
+          {content.role}
         </motion.p>
 
         <motion.p
@@ -323,18 +327,15 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.1, duration: 0.6 }}
         >
-          Je conçois, sécurise et supervise des infrastructures — du réseau segmenté
-          au bastion d&apos;administration, jusqu&apos;aux applications que j&apos;héberge moi-même.
-          <span className="block mt-2 text-amber-400/90">
-            Je recherche activement une entreprise pour réaliser mon stage de Mastère.
-          </span>
-          <Link
+          {content.intro}
+          {content.highlight && <span className="block mt-2 text-amber-400/90">{content.highlight}</span>}
+          {content.highlightButton && <Link
             href="#contact"
             className="pointer-events-auto mt-3 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono hover:bg-amber-500/20 hover:border-amber-500/50 transition-colors"
           >
             <Mail size={13} />
-            Me contacter
-          </Link>
+            {content.highlightButton}
+          </Link>}
         </motion.p>
 
         {/* CTA */}
@@ -349,16 +350,16 @@ export default function Hero() {
             className="group relative px-8 py-3.5 rounded-full bg-accent text-white font-body font-medium overflow-hidden hover:-translate-y-0.5 transition-transform duration-200"
             style={{ boxShadow: '0 8px 34px rgba(59,130,246,0.42)' }}
           >
-            <span className="relative z-10">Explorer mes projets</span>
+            <span className="relative z-10">{content.ctaLabel}</span>
             <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
           </Link>
           <a
-            href="/cv-theo-marescal.pdf"
+            href={content.cvPath}
             download
             className="px-8 py-3.5 rounded-full border border-border bg-background/40 backdrop-blur-sm hover:border-accent-warm text-text-primary hover:text-accent-warm font-body font-medium transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-2 justify-center"
           >
             <Download size={17} />
-            Mon CV
+            {content.cvLabel}
           </a>
         </motion.div>
 
@@ -369,8 +370,9 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.45, duration: 0.5 }}
         >
-          {SOCIALS.map(({ icon: Icon, label, href }) => (
-            <a
+          {socials.filter((s) => !/^(mailto|tel):/.test(s.href)).map(({ icon, label, href }) => {
+            const Icon = ICONS[icon] ?? Globe
+            return <a
               key={label}
               href={href}
               target="_blank"
@@ -380,7 +382,7 @@ export default function Hero() {
             >
               <Icon size={18} />
             </a>
-          ))}
+          })}
         </motion.div>
       </div>
 

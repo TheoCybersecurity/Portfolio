@@ -1,19 +1,11 @@
-import type { ElementType } from 'react'
 import { Shield } from 'lucide-react'
 import FadeInWhenVisible from '@/components/ui/FadeInWhenVisible'
 import PhotoDisplay from '@/components/ui/PhotoDisplay'
 import AboutChips from '@/components/ui/AboutChips'
-import { getChips, stats, bio } from '@/data/about'
-import { Server, Award, Briefcase, FolderGit2 } from 'lucide-react'
+import { ICONS } from '@/lib/icons'
+import type { AboutContent } from '@/data/types'
 
-const iconMap: Record<string, ElementType> = {
-  Server,
-  Award,
-  Briefcase,
-  FolderGit2,
-}
-
-export default function About() {
+export default function About({ content }: { content: AboutContent }) {
   return (
     <section id="a-propos" className="py-24 bg-background-secondary">
       <div className="max-w-6xl mx-auto px-6">
@@ -21,7 +13,7 @@ export default function About() {
           <div className="flex items-center gap-3 mb-12">
             <span className="font-mono text-accent text-sm">01.</span>
             <h2 className="text-3xl md:text-4xl font-display font-bold text-text-primary">
-              À propos
+              {content.title}
             </h2>
             <div className="flex-1 h-px bg-border ml-4 hidden md:block" />
           </div>
@@ -34,12 +26,12 @@ export default function About() {
             <div className="space-y-6">
               <div className="relative w-full max-w-sm mx-auto md:mx-0">
                 <div className="relative aspect-square rounded-2xl bg-surface border border-border overflow-hidden">
-                  <PhotoDisplay />
+                  <PhotoDisplay src={content.photoPath} />
                 </div>
                 <div className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl border border-accent/20 -z-10" />
               </div>
 
-              <AboutChips initial={getChips()} />
+              <AboutChips chips={content.chips} />
             </div>
           </FadeInWhenVisible>
 
@@ -54,17 +46,17 @@ export default function About() {
                 </div>
                 <div>
                   <p className="font-display font-semibold text-text-primary leading-tight">
-                    Mastère AICIS — Lycée Jules Fil Carcassonne
+                    {content.highlightTitle}
                   </p>
                   <p className="font-body text-sm text-text-muted mt-0.5">
-                    Architecte Infrastructures Cloud & Industries Sécurisées
+                    {content.highlightSubtitle}
                   </p>
                 </div>
               </div>
 
               {/* Bio — 3 paragraphes courts */}
               <div className="space-y-3">
-                {bio.map((paragraph, i) => (
+                {content.bio.map((paragraph, i) => (
                   <p key={i} className="text-text-muted font-body leading-relaxed">
                     {paragraph}
                   </p>
@@ -73,8 +65,8 @@ export default function About() {
 
               {/* Stats 2×2 */}
               <div className="grid grid-cols-2 gap-3 pt-1">
-                {stats.map((stat) => {
-                  const Icon = iconMap[stat.icon]
+                {content.stats.map((stat) => {
+                  const Icon = ICONS[stat.icon]
                   return (
                     <div
                       key={stat.label}

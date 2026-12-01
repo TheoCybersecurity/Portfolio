@@ -10,6 +10,7 @@ import type { Certification } from '@/data/types'
 const categoryLabels: Record<Certification['category'], string> = {
   cloud: 'Cloud',
   cybersecurite: 'Cybersécurité',
+  ia: 'Intelligence artificielle',
   premiers_secours: 'Premiers Secours',
   concours: 'Concours',
   conformite: 'Conformité',
@@ -30,7 +31,7 @@ interface CertBadgeProps {
 }
 
 function IssuerLogo({ cert }: { cert: Certification }) {
-  const imgSrc = issuerImages[cert.issuer]
+  const imgSrc = cert.logoPath || issuerImages[cert.issuer]
 
   if (imgSrc) {
     return (
